@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_floating_bottom_bar/flutter_floating_bottom_bar.dart';
 import 'package:the_catholic_faith/pages/home.dart';
 import 'package:the_catholic_faith/pages/prayers.dart';
 import 'package:the_catholic_faith/pages/menu.dart';
@@ -12,7 +13,7 @@ class Bar extends StatefulWidget {
 
 class _BarState extends State<Bar> {
   var theme = 'Light';
-  int currentIndex = 0;
+  int currentIndex = 1;
   List<Widget> page = const [
     Home(),
     Prayers(),
@@ -21,33 +22,30 @@ class _BarState extends State<Bar> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      bottomNavigationBar: BottomNavigationBar(
-        showUnselectedLabels: false,
-        onTap: (index) {
-          setState(() {
-            currentIndex = index;
-          });
-        },
-        currentIndex: currentIndex,
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
+      body: BottomBar(
+        theme: BottomBarThemeData(
+            surface: BottomBarSurface.glass(
+            blur: 24,
+            fillOpacity: 0.5,
+            edgeHighlight: null,
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.book),
-            label: 'Prayers',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.menu),
-            label: 'Menu',
-          ),
-        ],
-      ),
-      body: IndexedStack(
-        index: currentIndex,
-        children: page
-      ),
+        ),
+        layout: const BottomBarLayout.adaptive(maxWidth: 440),
+        body: IndexedStack(
+          index: currentIndex,
+          children: page
+        ),
+        child: BottomBarItems(
+          selectedIndex: currentIndex,
+          onSelected: (i) => setState(() => currentIndex = i),
+          indicator: const BottomBarIndicator.pill(),
+          children: [
+            BottomBarItem(icon: const Icon(Icons.home), label: const Text('Home')),
+            BottomBarItem(icon: const Icon(Icons.book), label: const Text('Prayers')),
+            BottomBarItem(icon: const Icon(Icons.menu), label: const Text('Menu')),
+          ],
+        ),
+      )
     );
   }
 }

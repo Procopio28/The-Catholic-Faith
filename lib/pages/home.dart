@@ -43,7 +43,7 @@ class FiveWays extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('How to prove God - Based from St. Thomas Aquinas\' Five Ways'),
+        title: Text('How to prove God'),
         centerTitle: true,
       ),
       body: ListView(

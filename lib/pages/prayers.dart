@@ -96,7 +96,7 @@ class _PrayersState extends State<Prayers> {
                 child: prayerNames.isEmpty
                     ? const Center(child: Text('No matching prayers found'))
                     : ListView.separated(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        padding: const EdgeInsets.all(12),
                         itemCount: prayerNames.length,
                         separatorBuilder: (context, index) {
                           return const SizedBox(height: 12);
