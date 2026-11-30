@@ -45,12 +45,14 @@ class Main extends StatelessWidget {
     const seedColor = Colors.white;
     return MaterialApp(
       theme: ThemeData(
+        fontFamily: "Google Sans",
         colorScheme: ColorScheme.fromSeed(
           seedColor: seedColor,
           brightness: Brightness.light,
         ),
       ),
       darkTheme: ThemeData(
+        fontFamily: "Google Sans",
         colorScheme: ColorScheme.fromSeed(
           seedColor: seedColor,
           brightness: Brightness.dark,
